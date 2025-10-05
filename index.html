@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Waqas — Frontend Developer</title>
+  <meta name="description" content="Portfolio of Waqas — HTML, CSS, JavaScript projects." />
+  <style>
+    /* ===========================
+       Simple Portfolio CSS
+       Single-class selectors only
+       =========================== */
+
+    :root{
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #0d1721;
+      --muted: #6c7785;
+      --accent: #2b6ef6;
+      --radius: 12px;
+      --shadow: 0 8px 24px rgba(11,22,40,0.06);
+      --container: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+
+    /* layout */
+    header{background:transparent; padding:18px 20px; position:sticky; top:0; z-index:40}
+    nav{max-width:var(--container); margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:16px}
+    brand{font-weight:700; font-size:1.05rem; color:var(--text)}
+    menu{display:flex; gap:14px; align-items:center}
+    link{color:var(--muted); font-weight:600; padding:8px 10px; border-radius:8px}
+    link:hover{color:var(--text); background:rgba(11,22,40,0.03)}
+
+    /* Hero */
+    .container{max-width:var(--container); margin:0 auto; padding:28px 20px}
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-top:18px}
+    .title{font-size:2.1rem; margin:0 0 10px}
+    .subtitle{color:var(--muted); margin:0 0 18px}
+    .cta{display:flex; gap:10px; margin-top:8px}
+    .button{background:var(--accent); color:white; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:700}
+    .secondary{background:transparent; border:1px solid rgba(11,22,40,0.06); padding:10px 14px; border-radius:10px; cursor:pointer}
+
+    /* Card & image */
+    .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px}
+    .profile{width:100%; height:100%; border-radius:10px; object-fit:cover; display:block}
+
+    /* Sections */
+    section{margin-top:28px}
+    h2{margin:0 0 12px; font-size:1.25rem}
+    p{margin:0 0 12px; color:var(--muted)}
+
+    /* Skills */
+    .skills{display:flex; gap:8px; flex-wrap:wrap}
+    .skill{background:rgba(11,22,40,0.05); padding:6px 10px; border-radius:8px; font-weight:600; color:var(--muted)}
+
+    /* Projects grid */
+    .projects{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
+    .project{background:var(--card); border-radius:10px; padding:12px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px}
+    .project-title{font-weight:700}
+    .project-desc{color:var(--muted); font-size:0.95rem; flex:1}
+    .project-link{align-self:flex-start; margin-top:6px; color:var(--accent); font-weight:700}
+
+    /* Contact */
+    .contact-grid{display:grid; grid-template-columns:1fr 360px; gap:18px; align-items:start}
+    .input{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(11,22,40,0.06); font-size:1rem}
+    .textarea{min-height:120px; resize:vertical}
+    .muted{color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:28px; padding:20px 0; text-align:center; color:var(--muted); font-size:0.95rem}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; }
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+      menu{display:none}
+      .mobile-toggle{display:inline-block}
+    }
+    @media (max-width:640px){
+      .projects{grid-template-columns:1fr}
+    }
+
+    /* small utilities */
+    .center{text-align:center}
+    .spaced{margin-top:8px}
+    .hidden{display:none}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <nav>
+      <div>
+        <brand>Waqas</brand>
+      </div>
+
+      <menu>
+        <a class="link" href="#about">About</a>
+        <a class="link" href="#projects">Projects</a>
+        <a class="link" href="#contact">Contact</a>
+      </menu>
+
+      <button class="button mobile-toggle hidden" id="navToggle">Menu</button>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main class="container">
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <h1 class="title">Hi — I'm Waqas</h1>
+        <p class="subtitle">Front-end developer focused on clean, responsive websites using HTML, CSS and JavaScript. I build things people can use.</p>
+
+        <div class="spaced">
+          <a class="button" href="#projects">View Projects</a>
+          <a class="secondary" href="#contact">Hire Me</a>
+        </div>
+
+        <section id="about" class="spaced">
+          <h2>About</h2>
+          <p>I work on small to medium web projects — landing pages, UI clones, and simple apps. I enjoy learning new front-end techniques and shipping polished UI.</p>
+
+          <h3 class="spaced">Skills</h3>
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">Responsive Design</div>
+            <div class="skill">Git & GitHub</div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <div class="card center">
+          <!-- Replace src with your photo if you want -->
+          <img class="profile" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'>
+              <rect width='100%' height='100%' fill='%23eef4ff'/>
+              <text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='22' fill='%23666'>Waqas — replace with your photo</text>
+            </svg>" alt="Profile">
+          <p class="muted spaced">Frontend developer — building interfaces with HTML, CSS & JS. Available for freelance work and full-time junior roles.</p>
+          <div class="spaced">
+            <a class="button" href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <p class="muted">Click a project to view live demo or source code.</p>
+
+      <div class="projects spaced">
+        <!-- Project examples — replace links & descriptions -->
+        <div class="project">
+          <div class="project-title">Portfolio Website</div>
+          <div class="project-desc">Personal portfolio built with HTML, CSS and JavaScript. Responsive and deploy-ready.</div>
+          <a class="project-link" href="#" target="_blank">View →</a>
+        </div>
+
+        <div class="project">
+          <div class="project-title">Calculator App</div>
+          <div class="project-desc">Custom JS calculator with clean UI and keyboard support.</div>
+          <a class="project-link" href="#" target="_blank">View →</a>
+        </div>
+
+        <div class="project">
+          <div class="project-title">Royal Bites (Clone)</div>
+          <div class="project-desc">Landing page clone demonstrating layout and product listings.</div>
+          <a class="project-link" href="#" target="_blank">View →</a>
+        </div>
+
+        <!-- add more project blocks as needed -->
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="spaced">
+      <h2>Contact</h2>
+      <p class="muted">Want to hire me or ask something? Send a message below or email <strong>your-email@example.com</strong>.</p>
+
+      <div class="contact-grid spaced">
+        <form id="contactForm">
+          <input class="input" id="name" placeholder="Your name" required />
+          <div style="height:10px"></div>
+          <input class="input" id="email" type="email" placeholder="Your email" required />
+          <div style="height:10px"></div>
+          <textarea class="input textarea" id="message" placeholder="Message" required></textarea>
+          <div style="height:12px"></div>
+          <button type="submit" class="button">Send Message</button>
+        </form>
+
+        <div class="card">
+          <h3>Availability</h3>
+          <p class="muted">Open to freelance work and junior front-end roles. Ready to start immediately.</p>
+
+          <h3 class="spaced">Quick Links</h3>
+          <p><strong>GitHub:</strong> <a href="#" target="_blank">github.com/your-username</a></p>
+          <p><strong>Portfolio:</strong> <a href="#" target="_blank">Live site</a></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Waqas — Built with HTML, CSS & JavaScript
+    </footer>
+  </main>
+
+  <script>
+    // Small JS: mobile toggle, contact form simple behavior, year
+    (function(){
+      const navToggle = document.getElementById('navToggle');
+      const menu = document.querySelector('menu');
+      if(navToggle){
+        navToggle.addEventListener('click', () => {
+          if(menu.style.display === 'flex') menu.style.display = 'none';
+          else menu.style.display = 'flex';
+        });
+      }
+
+      // Contact form: simple client-side "send" simulation
+      const form = document.getElementById('contactForm');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if(!name || !email || !message){
+          alert('Please fill all fields.');
+          return;
+        }
+        // Replace this with real sending later — currently just a friendly confirmation
+        alert('Message sent. Thank you — I will contact you soon.');
+        form.reset();
+      });
+
+      // set year
+      document.getElementById('year').textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>
